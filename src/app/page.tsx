@@ -1,65 +1,178 @@
-import Image from "next/image";
+import Link from "next/link";
+import Navbar from "@/components/site/Navbar";
+import ChatMock from "@/components/site/ChatMock";
+import TypingLine from "@/components/site/TypingLine";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <Navbar />
+
+      <main className="min-h-screen">
+        {/* HERO */}
+        
+        <section className="mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <div className="grid gap-10 md:grid-cols-2 md:items-center">
+            {/* Left */}
+            <div>
+              <Badge variant="secondary" className="mb-4">
+                Random chat • Real-time • Safe
+              </Badge>
+
+              <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+                Meet strangers.
+                <br />
+                Make friends.
+                <br />
+                Don’t be boring.
+              </h1>
+
+              <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+                Kabutar is a modern random chat app where you can talk to new people instantly.
+                No awkward bios. No “hey” loops. Just real conversations — fast, fun, and smooth.
+              </p>
+              <TypingLine />
+
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <Link href="/register" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto">
+                    Start chatting (free)
+                  </Button>
+                </Link>
+
+                <Link href="/how-it-works" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                    How it works
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-3 text-sm text-muted-foreground">
+                <span>✔ Anonymous start</span>
+                <span>✔ Report & block</span>
+                <span>✔ Mobile friendly</span>
+                <span>✔ No drama (mostly)</span>
+              </div>
+            </div>
+
+            {/* Right */}
+            <div className="md:pl-6">
+              <ChatMock />
+            </div>
+          </div>
+        </section>
+
+        {/* TRUST / FEATURES */}
+        <section className="mx-auto max-w-6xl px-4 pb-14">
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold md:text-3xl">
+              Built for real humans (and real traffic)
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Kabutar is designed like a proper product — fast UX, safe community, and SEO-ready pages.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <Card className="rounded-3xl">
+              <CardContent className="p-6">
+                <p className="text-sm font-semibold">Instant Matching</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Tap “Start” and Kabutar finds someone fast. No loading forever like your old laptop.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-3xl">
+              <CardContent className="p-6">
+                <p className="text-sm font-semibold">Smooth Real-time Chat</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  WebSocket based chat that feels instant. Your message won’t arrive tomorrow.
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-3xl">
+              <CardContent className="p-6">
+                <p className="text-sm font-semibold">Safety Tools</p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Report, block, and move on. Kabutar supports a clean and respectful experience.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* CTA STRIP */}
+        <section className="mx-auto max-w-6xl px-4 pb-16">
+          <Card className="rounded-3xl">
+            <CardContent className="p-8 md:p-10">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold">
+                    Your next conversation is one click away.
+                  </h3>
+                  <p className="mt-2 text-muted-foreground">
+                    Start random chat now. If it gets weird, hit “Next”. Kabutar understands.
+                  </p>
+                </div>
+
+                <div className="flex w-full flex-col gap-3 sm:flex-row md:w-auto">
+                  <Link href="/register" className="w-full sm:w-auto">
+                    <Button size="lg" className="w-full sm:w-auto">
+                      Register
+                    </Button>
+                  </Link>
+                  <Link href="/login" className="w-full sm:w-auto">
+                    <Button size="lg" variant="outline" className="w-full sm:w-auto">
+                      Login
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
+        {/* FOOTER */}
+        <footer className="border-t">
+          <div className="mx-auto max-w-6xl px-4 py-8">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <p className="text-sm text-muted-foreground">
+                © {new Date().getFullYear()} Kabutar. Built for conversations, not boredom.
+              </p>
+
+              <div className="flex flex-wrap gap-4 text-sm">
+                <Link className="text-muted-foreground hover:text-foreground" href="/privacy">
+                  Privacy
+                </Link>
+                <Link className="text-muted-foreground hover:text-foreground" href="/terms">
+                  Terms
+                </Link>
+                <Link className="text-muted-foreground hover:text-foreground" href="/safety">
+                  Safety
+                </Link>
+                <Link className="text-muted-foreground hover:text-foreground" href="/how-it-works">
+                  How it works
+                </Link>
+              </div>
+            </div>
+
+            <Separator className="my-6" />
+
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Kabutar is a random chat platform. Please be respectful. We do not support harmful behavior.
+              If you see something wrong, report it. If someone is annoying, block them. If you’re bored, “Next”.
+              That’s basically the Kabutar lifestyle.
+            </p>
+          </div>
+        </footer>
       </main>
-    </div>
+    </>
   );
 }
